@@ -22,6 +22,7 @@ navLinks.forEach(link => {
   });
 });
 
+// Year logic
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // Clicking anywhere closes the nav menu.
