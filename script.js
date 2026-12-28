@@ -91,12 +91,20 @@ function buildPayload() {
     email: clean(fields.email),
     phone: clean(fields.phone),
     // service: clean(fields.service),
-    message: clean(fields.message),
+    message: buildMessage(clean(fields.subject), clean(fields.message)),
 
     // These are also present in the original form.
     website: clean(fields.website),
     challenge_response: clean(fields.challenge_response)
   };
+}
+
+function buildMessage(subject, message) {
+  if (subject === '') {
+    return message;
+  } else {
+    return message + '\n\nSubject: ' + subject;
+  }
 }
 
 function validate(payload) {
