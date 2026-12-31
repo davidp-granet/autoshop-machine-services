@@ -108,7 +108,7 @@ function buildMessage(subject, message) {
 }
 
 function validate(payload) {
-  if (payload.name < 2) {
+  if (payload.name.length < 2) {
     return "Please enter your name.";
   }
 
