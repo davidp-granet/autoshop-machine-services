@@ -58,7 +58,7 @@ topLinks.forEach(elem => {
 // Contact form
 
 const ENDPOINT =
-  "https://mercury.granet.tech/api/intake/public/95e78fd7cc0869e1c1b28098056758d5/";
+  "https://forms.granet.tech/api/contact";
 
 const form = document.getElementById('contact-form');
 const status = document.getElementById('form-status');
@@ -86,12 +86,13 @@ function buildPayload() {
   return {
     // A unique ID lets the server distinguish one submission from another.
     submission_request_id: crypto.randomUUID(),
+    hostname: location.hostname,
 
     name: clean(fields.name),
     email: clean(fields.email),
     phone: clean(fields.phone),
-    // service: clean(fields.service),
-    message: buildMessage(clean(fields.subject), clean(fields.message)),
+    subject: clean(fields.subject),
+    message: clean(fields.message),
 
     // These are also present in the original form.
     website: clean(fields.website),
@@ -99,16 +100,8 @@ function buildPayload() {
   };
 }
 
-function buildMessage(subject, message) {
-  if (subject === '') {
-    return message;
-  } else {
-    return message + '\n\nSubject: ' + subject;
-  }
-}
-
 function validate(payload) {
-  if (payload.name.length < 2) {
+  if (payload.name == "") {
     return "Please enter your name.";
   }
 
@@ -123,7 +116,7 @@ function validate(payload) {
     return "Please enter a valid email address.";
   }
 
-  if (payload.message.length < 10) {
+  if (payload.message.length < 4) {
     return "Please tell us a little more about what you need.";
   }
 
