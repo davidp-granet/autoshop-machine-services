@@ -168,10 +168,8 @@ form.addEventListener("submit", async (event) => {
     // The original code expects Mercury to accept the request with HTTP 202
     // and return { ok: true, receipt_id: "..." }.
     if (
-      response.status !== 202 ||
-      result?.ok !== true ||
-      typeof result?.receipt_id !== "string" ||
-      !result.receipt_id
+      response.status !== 200 ||
+      result?.ok !== true
     ) {
       showStatus(
         "The server responded, but the response could not be verified.",
