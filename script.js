@@ -92,7 +92,7 @@ function buildPayload() {
     email: clean(fields.email),
     phone: clean(fields.phone),
     subject: clean(fields.subject),
-    message: clean(fields.message),
+    message: "Message:\n" + clean(fields.message),
 
     // These are also present in the original form.
     website: clean(fields.website),
