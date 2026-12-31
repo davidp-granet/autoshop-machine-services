@@ -261,11 +261,11 @@
         <form class="contact-form" id="contact-form">
 
           <div class="form-row">
-            <label>Name<input type="text" name="name" autocomplete="name" required></label>
-            <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+            <label>Name<input type="text" name="name" autocomplete="name" required maxlength="500"></label>
+            <label>Phone<input type="tel" name="phone" autocomplete="tel" maxlength="50"></label>
           </div>
 
-          <label>Email<input type="email" name="email" autocomplete="email"></label>
+          <label>Email<input type="email" name="email" autocomplete="email" maxlength="500"></label>
 
           <div class="website-input" aria-hidden="true">
             <label for="website">Website</label>
@@ -280,10 +280,10 @@
 
           <label class="text-label" id="subject-label">
             Subject:
-            <input id="subject" name="subject" type="text">
+            <input id="subject" name="subject" type="text" maxlength="500">
           </label>
 
-          <label>Message<textarea name="message" rows="7" required></textarea></label>
+          <label>Message<textarea name="message" rows="7" required maxlength="5000"></textarea></label>
 
           <input type="hidden" name="challenge_response" value="">
 
