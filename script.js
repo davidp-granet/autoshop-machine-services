@@ -100,7 +100,7 @@ function buildPayload() {
 }
 
 function validate(payload) {
-  if (payload.name == "") {
+  if (payload.name === "") {
     return "Please enter your name.";
   }
 
