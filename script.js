@@ -57,7 +57,7 @@ topLinks.forEach(elem => {
 
 // Contact form
 
-const ENDPOINT = "https://demo.granet.tech/api/contact";
+const ENDPOINT = "https://autoshopmachineservices.com/api/contact";
 
 const form = document.getElementById('contact-form');
 const status = document.getElementById('form-status');
